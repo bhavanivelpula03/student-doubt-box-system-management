@@ -1,70 +1,59 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Student Doubt Box</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Doubt Box | Ask Your Doubt</title>
 <style>
-body{font-family:Arial;background:#eef2ff;padding:15px;text-align:center}
-.box{background:white;padding:20px;border-radius:15px;max-width:550px;margin:auto;box-shadow:0 0 10px #ccc;margin-bottom:15px}
-input,textarea,select{width:92%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
-button{background:#4a6cf7;color:white;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;font-size:15px;margin:3px}
-.card{background:#f8f9ff;padding:14px;margin:12px 0;border-radius:12px;text-align:left;border:1px solid #ddd}
-.ans{background:#d1fae5;padding:10px;border-radius:8px;margin-top:8px}
-.del{background:#ef4444}
-.ansbtn{background:#10b981}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f0f4ff;padding:20px}
+.header{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:25px;border-radius:16px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.header h1{font-size:28px}.header p{opacity:.9;margin-top:6px}
+.card{background:#fff;max-width:650px;margin:20px auto;padding:25px;border-radius:16px;box-shadow:0 5px 20px rgba(0,0,0,.08)}
+h2{margin-bottom:15px;color:#1e293b}
+label{font-weight:600;font-size:14px;color:#334155}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 15px;border:2px solid #e2e8f0;border-radius:10px;font-size:15px;outline:none}
+input:focus,textarea:focus{border-color:#4f46e5}
+.btn{width:100%;padding:14px;background:#4f46e5;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer}
+.btn:hover{background:#4338ca}
+.doubt{background:#fff;max-width:650px;margin:15px auto;padding:20px;border-radius:14px;border-left:5px solid #4f46e5;box-shadow:0 3px 12px rgba(0,0,0,.07)}
+.badge{display:inline-block;background:#eef2ff;color:#4f46e5;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.ans{background:#ecfdf5;border:1px solid #a7f3d0;padding:12px;border-radius:10px;margin-top:12px;color:#065f46}
+.pending{background:#fffbeb;border:1px solid #fde68a;padding:10px;border-radius:10px;margin-top:12px;color:#92400e;font-size:14px}
+.top-link{text-align:center;margin-top:10px}.top-link a{color:#4f46e5;font-weight:700}
 </style>
 </head>
 <body>
-
-<div class="box">
-<h2>Student Doubt Box</h2>
-<p>Ask your doubt here - Get your answer!</p>
-<input id="name" placeholder="Enter Your Name">
-<select id="subject">
-<option>Maths</option><option>Science</option><option>English</option><option>Telugu</option><option>Social</option><option>Computer</option>
-</select>
-<textarea id="doubt" placeholder="What is your Doubt?"></textarea>
-<br><button onclick="addDoubt()">Send Doubt</button>
+<div class="header"><h1>🎓 Student Doubt Box</h1><p>Ask Any Doubt - Get Answer From Teacher</p></div>
+<div class="card">
+<h2>Ask Your Doubt</h2>
+<label>Your Name</label><input id="name" placeholder="Ex: Bhavani">
+<label>Subject</label>
+<select id="subject"><option>Maths</option><option>Science</option><option>English</option><option>Telugu</option><option>Social</option><option>Other</option></select>
+<label>Your Doubt</label><textarea id="doubt" rows="3" placeholder="Type your doubt here..."></textarea>
+<button class="btn" onclick="sendDoubt()">Send Doubt ➤</button>
 </div>
-
-<div class="box" id="list"></div>
-
+<div class="top-link"><a href="teacher.html">Teacher Login →</a></div>
+<div id="list"></div>
 <script>
-let doubts = JSON.parse(localStorage.getItem('doubts2')||'[]');
-function show(){
-let h='<h3>Doubts and Answers</h3>';
-if(doubts.length==0) h+='<p>No doubts yet</p>';
-doubts.forEach((d,i)=>{
-h+=`<div class="card"><b>${d.name}</b> - ${d.subject}<br><b>Question:</b> ${d.doubt}`;
-if(d.answer){
-h+=`<div class="ans"><b>Answer:</b> ${d.answer}</div>`;
-} else {
-h+=`<br><br><input id="ans${i}" placeholder="Write answer here"><br><button class="ansbtn" onclick="giveAns(${i})">Give Answer</button>`;
-}
-h+=`<br><button class="del" onclick="del(${i})">Delete</button></div>`;
-});
-document.getElementById('list').innerHTML=h;
-}
-function addDoubt(){
-let n=document.getElementById('name').value;
+function getData(){return JSON.parse(localStorage.getItem('doubts')||'[]')}
+function saveData(d){localStorage.setItem('doubts',JSON.stringify(d))}
+function sendDoubt(){
+let n=document.getElementById('name').value.trim();
 let s=document.getElementById('subject').value;
-let d=document.getElementById('doubt').value;
-if(!n||!d){alert('Please enter Name and Doubt!');return;}
-doubts.push({name:n,subject:s,doubt:d,answer:''});
-localStorage.setItem('doubts2',JSON.stringify(doubts));
-document.getElementById('doubt').value='';
-show();
-alert('Doubt Sent Successfully!');
+let d=document.getElementById('doubt').value.trim();
+if(!n||!d){alert('Please enter name and doubt');return}
+let data=getData(); data.unshift({name:n,subject:s,doubt:d,answer:'',time:new Date().toLocaleString()});
+saveData(data); document.getElementById('doubt').value=''; show(); alert('Doubt Sent Successfully!');
 }
-function giveAns(i){
-let a=document.getElementById('ans'+i).value;
-if(!a){alert('Please write answer!');return;}
-doubts[i].answer=a;
-localStorage.setItem('doubts2',JSON.stringify(doubts));
-show();
+function show(){
+let data=getData(); let html='<div class="card"><h2>All Doubts & Answers</h2></div>';
+if(data.length==0) html+='<p style="text-align:center">No doubts yet.</p>';
+data.forEach(x=>{
+html+=`<div class="doubt"><span class="badge">${x.subject}</span> <b>${x.name}</b> <span style="float:right;font-size:12px;color:#64748b">${x.time}</span><p style="margin:12px 0;font-size:16px">${x.doubt}</p>${x.answer?`<div class="ans"><b>✅ Teacher Answer:</b><br>${x.answer}</div>`:`<div class="pending">⏳ Waiting for Teacher Answer...</div>`}</div>`});
+document.getElementById('list').innerHTML=html;
 }
-function del(i){doubts.splice(i,1);localStorage.setItem('doubts2',JSON.stringify(doubts));show();}
 show();
 </script>
 </body>
