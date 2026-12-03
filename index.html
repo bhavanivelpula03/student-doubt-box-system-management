@@ -2,34 +2,46 @@
 <html>
 <head>
 <title>Student Doubt Box</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{font-family:Arial;background:#f0f4ff;padding:20px;text-align:center}
-.box{background:white;padding:20px;border-radius:15px;max-width:500px;margin:auto;box-shadow:0 0 10px #ccc}
-input,textarea,select{width:90%;padding:10px;margin:8px;border:1px solid #ccc;border-radius:8px}
-button{background:#4a6cf7;color:white;padding:12px 20px;border:none;border-radius:8px;cursor:pointer}
-.card{background:#eef2ff;padding:12px;margin:10px;border-radius:10px;text-align:left}
+body{font-family:Arial;background:#eef2ff;padding:15px;text-align:center}
+.box{background:white;padding:20px;border-radius:15px;max-width:550px;margin:auto;box-shadow:0 0 10px #ccc;margin-bottom:15px}
+input,textarea,select{width:92%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{background:#4a6cf7;color:white;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;font-size:15px;margin:3px}
+.card{background:#f8f9ff;padding:14px;margin:12px 0;border-radius:12px;text-align:left;border:1px solid #ddd}
+.ans{background:#d1fae5;padding:10px;border-radius:8px;margin-top:8px}
+.del{background:#ef4444}
+.ansbtn{background:#10b981}
 </style>
 </head>
 <body>
+
 <div class="box">
 <h2>🎓 Student Doubt Box</h2>
-<p>Nee doubt ni ikkada adugu!</p>
+<p>Doubt adugu - Answer chudu!</p>
 <input id="name" placeholder="Nee Peru">
 <select id="subject">
-<option>Maths</option><option>Science</option><option>English</option><option>Telugu</option><option>Social</option>
+<option>Maths</option><option>Science</option><option>English</option><option>Telugu</option><option>Social</option><option>Computer</option>
 </select>
 <textarea id="doubt" placeholder="Nee Doubt emiti?"></textarea>
-<button onclick="addDoubt()">Doubt Pampu</button>
+<br><button onclick="addDoubt()">Doubt Pampu</button>
 </div>
-<br>
-<div class="box" id="list"><h3>📋 Vachina Doubts</h3></div>
+
+<div class="box" id="list"></div>
+
 <script>
-let doubts = JSON.parse(localStorage.getItem('doubts')||'[]');
+let doubts = JSON.parse(localStorage.getItem('doubts2')||'[]');
 function show(){
-let h='<h3>📋 Vachina Doubts</h3>';
+let h='<h3>📋 Doubts & Answers</h3>';
 if(doubts.length==0) h+='<p>Inka doubts levu</p>';
 doubts.forEach((d,i)=>{
-h+=`<div class="card"><b>${d.name}</b> - ${d.subject}<br>${d.doubt}<br><button onclick="del(${i})">Delete</button></div>`;
+h+=`<div class="card"><b>${d.name}</b> - ${d.subject}<br><b>Q:</b> ${d.doubt}`;
+if(d.answer){
+h+=`<div class="ans"><b>✅ Answer:</b> ${d.answer}</div>`;
+} else {
+h+=`<br><br><input id="ans${i}" placeholder="Answer ikkada rayi"><br><button class="ansbtn" onclick="giveAns(${i})">Answer Ivu</button>`;
+}
+h+=`<br><button class="del" onclick="del(${i})">Delete</button></div>`;
 });
 document.getElementById('list').innerHTML=h;
 }
@@ -38,12 +50,20 @@ let n=document.getElementById('name').value;
 let s=document.getElementById('subject').value;
 let d=document.getElementById('doubt').value;
 if(!n||!d){alert('Peru mariyu Doubt rayi!');return;}
-doubts.push({name:n,subject:s,doubt:d});
-localStorage.setItem('doubts',JSON.stringify(doubts));
+doubts.push({name:n,subject:s,doubt:d,answer:''});
+localStorage.setItem('doubts2',JSON.stringify(doubts));
 document.getElementById('doubt').value='';
 show();
+alert('Doubt Pampinchav!');
 }
-function del(i){doubts.splice(i,1);localStorage.setItem('doubts',JSON.stringify(doubts));show();}
+function giveAns(i){
+let a=document.getElementById('ans'+i).value;
+if(!a){alert('Answer rayi!');return;}
+doubts[i].answer=a;
+localStorage.setItem('doubts2',JSON.stringify(doubts));
+show();
+}
+function del(i){doubts.splice(i,1);localStorage.setItem('doubts2',JSON.stringify(doubts));show();}
 show();
 </script>
 </body>
