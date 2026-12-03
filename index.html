@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -17,14 +18,14 @@ button{background:#4a6cf7;color:white;padding:10px 20px;border:none;border-radiu
 <body>
 
 <div class="box">
-<h2>🎓 Student Doubt Box</h2>
-<p>Doubt adugu - Answer chudu!</p>
-<input id="name" placeholder="Nee Peru">
+<h2>Student Doubt Box</h2>
+<p>Ask your doubt here - Get your answer!</p>
+<input id="name" placeholder="Enter Your Name">
 <select id="subject">
 <option>Maths</option><option>Science</option><option>English</option><option>Telugu</option><option>Social</option><option>Computer</option>
 </select>
-<textarea id="doubt" placeholder="Nee Doubt emiti?"></textarea>
-<br><button onclick="addDoubt()">Doubt Pampu</button>
+<textarea id="doubt" placeholder="What is your Doubt?"></textarea>
+<br><button onclick="addDoubt()">Send Doubt</button>
 </div>
 
 <div class="box" id="list"></div>
@@ -32,14 +33,14 @@ button{background:#4a6cf7;color:white;padding:10px 20px;border:none;border-radiu
 <script>
 let doubts = JSON.parse(localStorage.getItem('doubts2')||'[]');
 function show(){
-let h='<h3>📋 Doubts & Answers</h3>';
-if(doubts.length==0) h+='<p>Inka doubts levu</p>';
+let h='<h3>Doubts and Answers</h3>';
+if(doubts.length==0) h+='<p>No doubts yet</p>';
 doubts.forEach((d,i)=>{
-h+=`<div class="card"><b>${d.name}</b> - ${d.subject}<br><b>Q:</b> ${d.doubt}`;
+h+=`<div class="card"><b>${d.name}</b> - ${d.subject}<br><b>Question:</b> ${d.doubt}`;
 if(d.answer){
-h+=`<div class="ans"><b>✅ Answer:</b> ${d.answer}</div>`;
+h+=`<div class="ans"><b>Answer:</b> ${d.answer}</div>`;
 } else {
-h+=`<br><br><input id="ans${i}" placeholder="Answer ikkada rayi"><br><button class="ansbtn" onclick="giveAns(${i})">Answer Ivu</button>`;
+h+=`<br><br><input id="ans${i}" placeholder="Write answer here"><br><button class="ansbtn" onclick="giveAns(${i})">Give Answer</button>`;
 }
 h+=`<br><button class="del" onclick="del(${i})">Delete</button></div>`;
 });
@@ -49,16 +50,16 @@ function addDoubt(){
 let n=document.getElementById('name').value;
 let s=document.getElementById('subject').value;
 let d=document.getElementById('doubt').value;
-if(!n||!d){alert('Peru mariyu Doubt rayi!');return;}
+if(!n||!d){alert('Please enter Name and Doubt!');return;}
 doubts.push({name:n,subject:s,doubt:d,answer:''});
 localStorage.setItem('doubts2',JSON.stringify(doubts));
 document.getElementById('doubt').value='';
 show();
-alert('Doubt Pampinchav!');
+alert('Doubt Sent Successfully!');
 }
 function giveAns(i){
 let a=document.getElementById('ans'+i).value;
-if(!a){alert('Answer rayi!');return;}
+if(!a){alert('Please write answer!');return;}
 doubts[i].answer=a;
 localStorage.setItem('doubts2',JSON.stringify(doubts));
 show();
