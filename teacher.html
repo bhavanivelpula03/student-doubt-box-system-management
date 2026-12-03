@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard | Doubt Box</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#fff7ed;padding:20px}
+.header{background:linear-gradient(135deg,#ea580c,#dc2626);color:#fff;padding:25px;border-radius:16px;text-align:center}
+.card{background:#fff;max-width:700px;margin:20px auto;padding:20px;border-radius:14px;box-shadow:0 5px 20px rgba(0,0,0,.08);border-left:5px solid #ea580c}
+textarea{width:100%;padding:12px;margin:10px 0;border:2px solid #e2e8f0;border-radius:10px}
+.btn{padding:12px 20px;background:#16a34a;color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer}
+.del{padding:12px 15px;background:#fee2e2;color:#dc2626;border:none;border-radius:10px;cursor:pointer;margin-left:8px}
+.badge{background:#ffedd5;color:#ea580c;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="header"><h1>👩‍🏫 Teacher Dashboard</h1><p>Answer Student Doubts Here</p></div>
+<p style="text-align:center;margin:15px"><a href="index.html">← Back to Student Page</a> | Total Doubts: <b id="count">0</b></p>
+<div id="list"></div>
+<script>
+function getData(){return JSON.parse(localStorage.getItem('doubts')||'[]')}
+function saveData(d){localStorage.setItem('doubts',JSON.stringify(d)); show()}
+function show(){
+let data=getData(); document.getElementById('count').innerText=data.length;
+let html=''; if(data.length==0) html='<p style="text-align:center">No doubts yet.</p>';
+data.forEach((x,i)=>{
+html+=`<div class="card"><span class="badge">${x.subject}</span> <b>${x.name}</b> <span style="float:right;font-size:12px">${x.time}</span><p style="margin:12px 0;font-size:17px"><b>Q:</b> ${x.doubt}</p>${x.answer?`<p style="background:#ecfdf5;padding:10px;border-radius:8px"><b>Your Answer:</b> ${x.answer}</p>`:''}<textarea id="a${i}" placeholder="Type answer here...">${x.answer||''}</textarea><button class="btn" onclick="answer(${i})">Give Answer ✓</button><button class="del" onclick="del(${i})">Delete</button></div>`});
+document.getElementById('list').innerHTML=html;
+}
+function answer(i){let v=document.getElementById('a'+i).value.trim(); if(!v){alert('Type answer');return} let d=getData(); d[i].answer=v; saveData(d); alert('Answer Sent!')}
+function del(i){if(confirm('Delete this doubt?')){let d=getData(); d.splice(i,1); saveData(d)}}
+show();
+</script>
+</body>
+</html>
