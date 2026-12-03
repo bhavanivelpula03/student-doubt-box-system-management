@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Doubt Box System</title>
+<style>
+body{font-family:Arial;background:#eef2ff;padding:20px}
+h1{text-align:center;color:#4f46e5}
+.box{background:white;padding:20px;border-radius:10px;max-width:600px;margin:auto}
+input,select,textarea{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:5px}
+button{background:#4f46e5;color:white;padding:12px;border:none;border-radius:5px;width:100%;font-size:16px}
+.doubt{background:#f1f5ff;padding:12px;margin-top:10px;border-radius:8px}
+</style>
+</head>
+<body>
+<h1>Student Doubt Box System</h1>
+<div class="box">
+<h3>Ask Your Doubt</h3>
+<input id="name" placeholder="Your Name">
+<select id="subject">
+<option>Maths</option>
+<option>Physics</option>
+<option>Computer Science</option>
+<option>Other</option>
+</select>
+<textarea id="doubt" placeholder="Type your doubt here..."></textarea>
+<button onclick="addDoubt()">Submit Doubt</button>
+<h3>All Doubts</h3>
+<div id="list"></div>
+</div>
+
+<script>
+function addDoubt(){
+let n=document.getElementById('name').value;
+let s=document.getElementById('subject').value;
+let d=document.getElementById('doubt').value;
+if(n==""||d==""){alert("Please fill name and doubt");return;}
+let div=document.createElement('div');
+div.className='doubt';
+div.innerHTML="<b>"+n+" - "+s+"</b><br>"+d+"<br><small>Status: Pending</small>";
+document.getElementById('list').appendChild(div);
+document.getElementById('doubt').value="";
+}
+</script>
+</body>
+</html>
