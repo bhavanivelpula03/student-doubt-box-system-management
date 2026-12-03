@@ -1,21 +1,50 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday</title>
+<title>Student Doubt Box</title>
 <style>
-body { text-align:center; font-family:Arial; background:#fff0f5; padding:30px; }
-h1 { color:#ff1493; font-size:40px; }
-button { background:#ff1493; color:white; border:none; padding:15px 30px; font-size:20px; border-radius:30px; cursor:pointer; }
-.card { background:white; padding:25px; border-radius:20px; box-shadow:0 5px 20px rgba(0,0,0,0.1); max-width:500px; margin:auto; }
+body{font-family:Arial;background:#f0f4ff;padding:20px;text-align:center}
+.box{background:white;padding:20px;border-radius:15px;max-width:500px;margin:auto;box-shadow:0 0 10px #ccc}
+input,textarea,select{width:90%;padding:10px;margin:8px;border:1px solid #ccc;border-radius:8px}
+button{background:#4a6cf7;color:white;padding:12px 20px;border:none;border-radius:8px;cursor:pointer}
+.card{background:#eef2ff;padding:12px;margin:10px;border-radius:10px;text-align:left}
 </style>
 </head>
 <body>
-<div class="card">
-<h1>🎂 Happy Birthday! 🎉</h1>
-<p>Today is your special day!</p>
-<p>Stay happy, stay smiling always ❤️</p>
-<button onclick="alert('Happy Birthday! 🎉')">Click Me</button>
+<div class="box">
+<h2>🎓 Student Doubt Box</h2>
+<p>Nee doubt ni ikkada adugu!</p>
+<input id="name" placeholder="Nee Peru">
+<select id="subject">
+<option>Maths</option><option>Science</option><option>English</option><option>Telugu</option><option>Social</option>
+</select>
+<textarea id="doubt" placeholder="Nee Doubt emiti?"></textarea>
+<button onclick="addDoubt()">Doubt Pampu</button>
 </div>
+<br>
+<div class="box" id="list"><h3>📋 Vachina Doubts</h3></div>
+<script>
+let doubts = JSON.parse(localStorage.getItem('doubts')||'[]');
+function show(){
+let h='<h3>📋 Vachina Doubts</h3>';
+if(doubts.length==0) h+='<p>Inka doubts levu</p>';
+doubts.forEach((d,i)=>{
+h+=`<div class="card"><b>${d.name}</b> - ${d.subject}<br>${d.doubt}<br><button onclick="del(${i})">Delete</button></div>`;
+});
+document.getElementById('list').innerHTML=h;
+}
+function addDoubt(){
+let n=document.getElementById('name').value;
+let s=document.getElementById('subject').value;
+let d=document.getElementById('doubt').value;
+if(!n||!d){alert('Peru mariyu Doubt rayi!');return;}
+doubts.push({name:n,subject:s,doubt:d});
+localStorage.setItem('doubts',JSON.stringify(doubts));
+document.getElementById('doubt').value='';
+show();
+}
+function del(i){doubts.splice(i,1);localStorage.setItem('doubts',JSON.stringify(doubts));show();}
+show();
+</script>
 </body>
 </html>
